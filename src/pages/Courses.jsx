@@ -1,0 +1,247 @@
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useApp } from '../context/AppContext'
+import { COURSES_DB, JOB_ROLES } from '../utils/resumeAnalyzer'
+
+// Real course URLs mapped by course id
+const COURSE_URLS = {
+  fe1: 'https://www.udemy.com/course/react-the-complete-guide-incl-redux/',
+  fe2: 'https://www.udemy.com/course/javascript-the-complete-guide-2020-beginner-advanced/',
+  fe3: 'https://www.coursera.org/learn/html-css-javascript-for-web-developers',
+  fe4: 'https://frontendmasters.com/courses/typescript-v4/',
+  fe5: 'https://www.udemy.com/course/nextjs-react-the-complete-guide/',
+  be1: 'https://www.udemy.com/course/nodejs-the-complete-guide/',
+  be2: 'https://www.coursera.org/specializations/python',
+  be3: 'https://www.udemy.com/course/the-complete-sql-bootcamp/',
+  be4: 'https://www.udemy.com/course/docker-kubernetes-the-practical-guide/',
+  be5: 'https://www.pluralsight.com/courses/rest-api-design',
+  ds1: 'https://www.udemy.com/course/python-for-data-science-and-machine-learning-bootcamp/',
+  ds2: 'https://www.udemy.com/course/machinelearning/',
+  ds3: 'https://www.coursera.org/specializations/deep-learning',
+  ds4: 'https://www.edx.org/course/statistics-and-data-science',
+  ds5: 'https://www.coursera.org/learn/python-for-applied-data-science-ai',
+  fs1: 'https://www.udemy.com/course/mern-stack-front-to-back/',
+  fs2: 'https://www.udemy.com/course/the-web-developer-bootcamp/',
+  fs3: 'https://nextjs.org/learn',
+  fs4: 'https://www.udemy.com/course/the-complete-sql-bootcamp/',
+  do1: 'https://acloudguru.com/course/aws-certified-solutions-architect-associate-saa-c03',
+  do2: 'https://www.udemy.com/course/docker-kubernetes-the-practical-guide/',
+  do3: 'https://www.pluralsight.com/courses/continuous-integration-delivery',
+  do4: 'https://www.udemy.com/course/linux-administration-bootcamp/',
+  ux1: 'https://www.coursera.org/professional-certificates/google-ux-design',
+  ux2: 'https://www.udemy.com/course/figma-ux-ui-design-user-experience-tutorial-course/',
+  ux3: 'https://www.interaction-design.org/courses/user-research-methods-and-best-practices',
+  ux4: 'https://designcode.io/figma-handbook',
+  ml1: 'https://www.coursera.org/professional-certificates/tensorflow-in-practice',
+  ml2: 'https://course.fast.ai/',
+  ml3: 'https://www.coursera.org/specializations/machine-learning-engineering-for-production-mlops',
+  ml4: 'https://huggingface.co/learn/nlp-course/chapter1/1',
+  cs1: 'https://www.udemy.com/course/comptia-security-sy0-601-complete-course-exam/',
+  cs2: 'https://www.udemy.com/course/learn-ethical-hacking-from-scratch/',
+  cs3: 'https://www.cybrary.it/course/soc-analyst/',
+  cs4: 'https://www.pluralsight.com/courses/linux-security-fundamentals',
+  pm1: 'https://www.coursera.org/learn/uva-darden-digital-product-management',
+  pm2: 'https://www.udemy.com/course/agile-fundamentals-scrum-kanban-scrumban/',
+  pm3: 'https://mode.com/sql-tutorial/',
+  pm4: 'https://www.pluralsight.com/courses/user-story-mapping',
+  da1: 'https://www.coursera.org/professional-certificates/google-data-analytics',
+  da2: 'https://www.udacity.com/course/sql-for-data-analysis--ud198',
+  da3: 'https://www.tableau.com/learn/training',
+  da4: 'https://www.coursera.org/learn/excel-data-analysis',
+}
+
+function CourseCard({ course, enrolled, onEnroll }) {
+  const [showModal, setShowModal] = useState(false)
+
+  const levelColor = {
+    Beginner:     'bg-green-500/15 text-green-700 border-green-500/20',
+    Intermediate: 'bg-yellow-500/15 text-amber-700 border-yellow-500/20',
+    Advanced:     'bg-red-500/15 text-red-700 border-red-500/20',
+  }
+
+  return (
+    <>
+      <div className="card card-hover card-lift flex flex-col animate-fade-in">
+        <div className="flex items-start justify-between mb-3">
+          <div className="text-3xl">{course.image}</div>
+          <span className={`badge border ${levelColor[course.level] || 'bg-navy-50 text-body border-navy-100'}`}>{course.level}</span>
+        </div>
+        <h3 className="font-bold text-navy mb-1 leading-tight text-sm">{course.title}</h3>
+        <p className="text-muted text-xs mb-3 leading-relaxed">{course.description}</p>
+        <div className="flex items-center gap-3 text-xs text-muted mb-3">
+          <span>🏫 {course.provider}</span>
+          <span>⏱️ {course.duration}</span>
+        </div>
+        <div className="flex items-center gap-2 mb-4">
+          <span className="text-amber-700 text-xs">★</span>
+          <span className="font-semibold text-navy text-xs">{course.rating}</span>
+          <span className="text-muted text-xs">({(course.students/1000).toFixed(0)}k students)</span>
+        </div>
+        <div className="mt-auto flex items-center justify-between">
+          <span className={`font-bold text-xs ${course.free ? 'text-green-700' : 'text-body'}`}>{course.price}</span>
+          <button onClick={() => setShowModal(true)}
+            className="text-xs bg-gradient-to-r from-midblue to-emerald hover:from-midblue hover:to-emerald text-navy px-4 py-1.5 rounded-lg font-semibold transition-all duration-200 active:scale-95">
+            View & Enroll →
+          </button>
+        </div>
+      </div>
+
+      {showModal && (
+        <div className="fixed inset-0 bg-navy/50 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in">
+          <div className="bg-white border border-navy-100 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-scale-in">
+            <div className="text-center mb-5">
+              <div className="text-4xl mb-3">{course.image}</div>
+              <h3 className="text-lg font-extrabold text-navy mb-1">{course.title}</h3>
+              <p className="text-body text-xs">{course.provider} · {course.duration} · {course.price}</p>
+            </div>
+            <div className="bg-midblue/10 border border-midblue-200 rounded-xl p-4 mb-5">
+              <p className="text-xs font-semibold text-midblue mb-2">📋 What happens next:</p>
+              <ol className="text-xs text-midblue/80 space-y-1.5">
+                <li className="flex gap-2"><span className="font-bold">1.</span> We'll track this course in your learning dashboard</li>
+                <li className="flex gap-2"><span className="font-bold">2.</span> You'll be taken to <span className="font-semibold">{course.provider}</span> to complete enrollment</li>
+                <li className="flex gap-2"><span className="font-bold">3.</span> After finishing, upload your certificate here to verify</li>
+              </ol>
+            </div>
+            <div className="flex gap-3">
+              <button onClick={() => setShowModal(false)} className="btn-secondary flex-1">Cancel</button>
+              <button onClick={() => {
+                onEnroll(course); setShowModal(false)
+                window.open(COURSE_URLS[course.id] || `https://www.google.com/search?q=${encodeURIComponent(course.title+' '+course.provider)}`, '_blank', 'noopener,noreferrer')
+              }} className="btn-primary flex-1">Enroll & Open ↗</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+export default function Courses() {
+  const { analysisResult, enrolledCourses, enrollCourse } = useApp()
+  const [selectedRole, setSelectedRole] = useState(analysisResult?.jobRole || Object.keys(COURSES_DB)[0])
+  const [filter, setFilter] = useState('All')
+  const [search, setSearch] = useState('')
+  const [toast, setToast] = useState('')
+
+  const courses = COURSES_DB[selectedRole] || []
+  
+  // Custom logic to only show/prioritize courses matching current analysis gaps
+  const recommendedCourses = analysisResult?.courses || []
+  
+  const filtered = courses.filter(c => {
+    const matchFilter = filter === 'All' || c.level === filter || (filter === 'Free' && c.free)
+    const matchSearch = c.title.toLowerCase().includes(search.toLowerCase()) || c.skill.toLowerCase().includes(search.toLowerCase())
+    return matchFilter && matchSearch
+  })
+
+  // Final list: if we are looking at the role we analyzed, show ONLY the recommended ones (1:1 with gaps)
+  // otherwise show the full grid for that role.
+  const displayCourses = (analysisResult && selectedRole === analysisResult.jobRole)
+    ? recommendedCourses.filter(c => {
+        const matchSearch = c.title.toLowerCase().includes(search.toLowerCase()) || c.skill.toLowerCase().includes(search.toLowerCase())
+        return matchSearch
+      })
+    : filtered
+
+  const handleEnroll = (course) => {
+    enrollCourse(course)
+    setToast(`Enrolled in "${course.title}"`)
+    setTimeout(() => setToast(''), 3000)
+  }
+
+  return (
+    <div className="page-wrapper animate-fade-in">
+      <div className="max-w-6xl mx-auto">
+        <div className="page-header">
+          <h1 className="page-title">Course Library</h1>
+          <p className="page-subtitle">Curated courses to help you land your dream job — click Enroll to go directly to the platform</p>
+        </div>
+
+        {/* Role Selector */}
+        <div className="card mb-5">
+          <p className="text-xs font-semibold text-body mb-3">Browse by Job Role</p>
+          <div className="flex flex-wrap gap-2">
+            {Object.keys(COURSES_DB).map(role => (
+              <button key={role} onClick={() => setSelectedRole(role)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all duration-200
+                  ${selectedRole === role
+                    ? 'bg-gradient-to-r from-midblue to-emerald text-navy shadow-md'
+                    : 'bg-navy-50 text-body border border-navy-100 hover:border-midblue-200 hover:text-navy'}`}>
+                {role}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Filters & Search */}
+        <div className="flex flex-wrap gap-3 mb-5">
+          <input type="text" placeholder="Search courses..." value={search}
+            onChange={e => setSearch(e.target.value)} className="input-field max-w-xs" />
+          <div className="flex gap-2 flex-wrap">
+            {['All','Beginner','Intermediate','Advanced','Free'].map(f => (
+              <button key={f} onClick={() => setFilter(f)}
+                className={`px-3 py-2 rounded-xl text-xs font-medium transition-all duration-200
+                  ${filter === f
+                    ? 'bg-gradient-to-r from-midblue to-emerald text-navy'
+                    : 'bg-navy-50 border border-navy-100 text-body hover:border-midblue-200 hover:text-navy'}`}>
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Skills gap hint */}
+        {analysisResult && selectedRole === analysisResult.jobRole && analysisResult.missingRequired.length > 0 && (
+          <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4 mb-5 flex items-start gap-3">
+            <span className="text-xl">💡</span>
+            <div>
+              <p className="font-semibold text-amber-700 text-sm">Skills you need to learn for {selectedRole}:</p>
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {analysisResult.missingRequired.map(skill => (
+                  <span key={skill} className="badge bg-yellow-500/15 text-amber-700 border border-yellow-500/20">{skill}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Toast */}
+        {toast && (
+          <div className="fixed top-6 right-6 bg-green-600 text-navy px-5 py-3 rounded-xl shadow-2xl font-semibold toast-enter z-50 flex items-center gap-2">
+            ✅ {toast}
+          </div>
+        )}
+
+        {/* Courses Grid */}
+        {displayCourses.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children">
+            {displayCourses.map(course => (
+              <CourseCard key={course.id} course={course}
+                enrolled={enrolledCourses.some(c => c.id === course.id)} onEnroll={handleEnroll} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16">
+            <div className="text-5xl mb-4">🔍</div>
+            <p className="text-muted">No courses found matching your search</p>
+          </div>
+        )}
+
+        {enrolledCourses.length > 0 && (
+          <div className="mt-8 text-center">
+            <Link to="/my-courses" className="btn-primary">
+              🎓 View My Enrolled Courses ({enrolledCourses.length})
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+
+
+
+
+
+

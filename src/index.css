@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { font-size: 14px; scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #F4F7FF;
+    color: #4A5C7A;
+    font-size: 0.875rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Remove global h1/h2/h3 overrides — let Tailwind handle sizing */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #F4F7FF; }
+  ::-webkit-scrollbar-thumb { background: #C5CDDF; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8A9ABF; }
+}
+
+@layer components {
+  /* ── Light surface card ────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white border border-navy-100 rounded-2xl p-5
+           shadow-sm transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:bg-white hover:border-midblue-200 hover:shadow-lg hover:shadow-midblue-100/40
+           hover:-translate-y-0.5;
+  }
+
+  /* ── Buttons ──────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-emerald text-white font-semibold px-5 py-2.5 rounded-xl text-sm
+           shadow-lg shadow-emerald/30 hover:shadow-emerald/50
+           transition-all duration-200 hover:scale-[1.02] active:scale-95;
+  }
+  .btn-primary:hover {
+    background-color: #178260;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white hover:bg-navy-50 text-navy font-semibold px-5 py-2.5
+           rounded-xl text-sm border border-navy-100 hover:border-midblue-200
+           transition-all duration-200 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-muted hover:text-navy font-medium px-4 py-2
+           rounded-xl text-sm transition-all duration-200 hover:bg-navy-50;
+  }
+
+  /* ── Input fields ─────────────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl
+           bg-white border border-navy-100 text-navy placeholder-muted
+           focus:outline-none focus:ring-2 focus:ring-midblue/30 focus:border-midblue
+           transition-all duration-200 text-sm;
+  }
+  select.input-field {
+    color-scheme: light;
+    background-color: #FFFFFF;
+  }
+  select.input-field option {
+    background-color: #FFFFFF;
+    color: #1B2D5B;
+    padding: 8px;
+  }
+
+  /* ── Badges ───────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold
+           transition-all duration-200;
+  }
+  .skill-badge {
+    @apply badge cursor-default hover:scale-105;
+  }
+
+  /* ── Page wrapper ─────────────────────────────────────────────────────── */
+  .page-wrapper {
+    @apply min-h-screen p-6 md:p-8;
+  }
+  .page-header {
+    @apply mb-8;
+  }
+  .page-title {
+    @apply text-3xl font-extrabold text-navy mb-1;
+  }
+  .page-subtitle {
+    @apply text-body text-sm;
+  }
+
+  /* ── Section label ────────────────────────────────────────────────────── */
+  .section-label {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 bg-navy-50 border border-navy-100
+           rounded-full text-xs font-medium text-midblue mb-4;
+  }
+}
+
+/* ── Entry animations ─────────────────────────────────────────────────────── */
+.animate-fade-in          { animation: fadeIn  0.45s ease-out both; }
+.animate-fade-up          { animation: fadeUp  0.55s ease-out both; }
+.animate-slide-in         { animation: slideIn 0.30s ease-out both; }
+.animate-scale-in         { animation: scaleIn 0.35s ease-out both; }
+.animate-slide-up         { animation: slideUp 0.40s ease-out both; }
+
+.animate-fade-in-delay-1  { animation: fadeIn 0.45s 0.08s ease-out both; }
+.animate-fade-in-delay-2  { animation: fadeIn 0.45s 0.16s ease-out both; }
+.animate-fade-in-delay-3  { animation: fadeIn 0.45s 0.24s ease-out both; }
+.animate-fade-in-delay-4  { animation: fadeIn 0.45s 0.32s ease-out both; }
+.animate-fade-in-delay-5  { animation: fadeIn 0.45s 0.40s ease-out both; }
+
+.stagger-children > *:nth-child(1) { animation: fadeIn 0.4s 0.05s ease-out both; }
+.stagger-children > *:nth-child(2) { animation: fadeIn 0.4s 0.10s ease-out both; }
+.stagger-children > *:nth-child(3) { animation: fadeIn 0.4s 0.15s ease-out both; }
+.stagger-children > *:nth-child(4) { animation: fadeIn 0.4s 0.20s ease-out both; }
+.stagger-children > *:nth-child(5) { animation: fadeIn 0.4s 0.25s ease-out both; }
+.stagger-children > *:nth-child(6) { animation: fadeIn 0.4s 0.30s ease-out both; }
+.stagger-children > *:nth-child(7) { animation: fadeIn 0.4s 0.35s ease-out both; }
+.stagger-children > *:nth-child(8) { animation: fadeIn 0.4s 0.40s ease-out both; }
+
+@keyframes fadeIn  { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeUp  { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideIn { from { transform:translateX(-16px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@keyframes scaleIn { from { opacity:0; transform:scale(0.93); } to { opacity:1; transform:scale(1); } }
+@keyframes slideUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── Progress bar ─────────────────────────────────────────────────────────── */
+.progress-fill-animate { animation: progressFill 1.2s cubic-bezier(0.4,0,0.2,1) both; }
+@keyframes progressFill { from { width: 0 !important; } }
+
+/* ── Shimmer ──────────────────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg,#E8ECF4 25%,#C5CDDF 50%,#E8ECF4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { from{background-position:200% 0;} to{background-position:-200% 0;} }
+
+/* ── Glow pulse ───────────────────────────────────────────────────────────── */
+.glow-pulse { animation: glowPulse 4s ease-in-out infinite alternate; }
+@keyframes glowPulse {
+  from { opacity:0.08; transform:scale(1); }
+  to   { opacity:0.16; transform:scale(1.08); }
+}
+
+/* ── Toast ────────────────────────────────────────────────────────────────── */
+.toast-enter { animation: toastIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+@keyframes toastIn {
+  from { opacity:0; transform:translateY(-20px) scale(0.95); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ── Card lift ────────────────────────────────────────────────────────────── */
+.card-lift { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.card-lift:hover { transform:translateY(-3px); box-shadow:0 12px 32px -4px rgba(42,92,143,0.12); }
+
+/* ── Gradient text ────────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg,#2A5C8F,#1D9E75);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Cursor blink ─────────────────────────────────────────────────────────── */
+.cursor-blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+/* ── Sidebar nav active glow ──────────────────────────────────────────────── */
+.nav-active {
+  background: linear-gradient(135deg, rgba(29,158,117,0.15), rgba(42,92,143,0.15));
+  border: 1px solid rgba(29,158,117,0.3);
+  color: #1B2D5B;
+  box-shadow: 0 0 20px rgba(29,158,117,0.08);
+}
